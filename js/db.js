@@ -369,3 +369,21 @@ export function getDatabaseStats() {
     const historyCount = queryOne('SELECT COUNT(*) AS cnt FROM quiz_history')?.cnt || 0;
     return { usersCount, progressCount, historyCount };
 }
+
+export function getAllUsersAdmin() {
+    return queryAll(`
+        SELECT
+            u.id,
+            u.email,
+            u.full_name,
+            u.birth_date,
+            u.level,
+            u.xp,
+            u.created_at,
+            COALESCE(SUM(CASE WHEN p.completed = 1 THEN 1 ELSE 0 END), 0) AS completed_modules
+        FROM users u
+        LEFT JOIN user_progress p ON u.id = p.user_id
+        GROUP BY u.id
+        ORDER BY u.xp DESC, u.id ASC
+    `);
+}

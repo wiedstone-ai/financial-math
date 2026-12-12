@@ -11,9 +11,10 @@ import {
     exportSqliteFile,
     importSqliteFile,
     getDatabaseStats
-} from './db.js';
-import { SYLLABUS } from './syllabus.js?v=4';
-import { renderLab } from './interactive.js?v=4';
+} from './db.js?v=5';
+import { SYLLABUS } from './syllabus.js?v=5';
+import { renderLab } from './interactive.js?v=5';
+import { getHeaderCartoon, getStageCartoon } from './illustrations.js?v=5';
 
 const SESSION_KEY = 'quantlab_current_user_id';
 
@@ -30,7 +31,7 @@ const syllabusNav = document.getElementById('syllabus-nav');
 const topbarRight = document.getElementById('topbar-right');
 const authModal = document.getElementById('auth-modal');
 const authError = document.getElementById('auth-error');
-const dbStatusBadge = document.getElementById('db-status-badge');
+const headerCartoon = document.getElementById('header-cartoon');
 
 // --- Math Rendering (KaTeX) ---
 function renderMath(el) {
@@ -47,10 +48,11 @@ function renderMath(el) {
 
 // --- Boot ---
 async function boot() {
+    if (headerCartoon) {
+        headerCartoon.innerHTML = getHeaderCartoon();
+    }
     try {
         await initDatabase();
-        dbStatusBadge.textContent = 'SQLite Aktif (Persisten)';
-        dbStatusBadge.style.color = '#059669';
 
         const savedUserId = localStorage.getItem(SESSION_KEY);
         if (savedUserId) {
@@ -62,8 +64,6 @@ async function boot() {
             }
         }
     } catch (err) {
-        dbStatusBadge.textContent = 'SQLite Error';
-        dbStatusBadge.style.color = '#e11d48';
         mainContent.innerHTML = `<div class="card"><div class="alert-error">${err.message}</div></div>`;
         return;
     }
@@ -297,13 +297,16 @@ function renderStage(stage) {
     const isRead = prog && prog.lesson_read === 1;
 
     mainContent.innerHTML = `
-        <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                <span class="tier-badge tier-${stage.tierColor}">Tahap ${stage.stage} • ${stage.tier}</span>
-                <span class="text-muted">Estimasi: ${stage.duration}</span>
+        <div class="card stage-header-card">
+            <div class="stage-header-info">
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.65rem;">
+                    <span class="tier-badge tier-${stage.tierColor}">Tahap ${stage.stage} • ${stage.tier}</span>
+                    <span class="text-muted">Estimasi: ${stage.duration}</span>
+                </div>
+                <h1>${stage.title}</h1>
+                <p class="text-muted" style="margin-bottom:0;">${stage.summary}</p>
             </div>
-            <h1>${stage.title}</h1>
-            <p class="text-muted">${stage.summary}</p>
+            <div class="stage-cartoon" aria-hidden="true">${getStageCartoon(stage.id)}</div>
         </div>
 
         <div class="card" id="lesson-body">

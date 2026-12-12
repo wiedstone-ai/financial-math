@@ -50,16 +50,40 @@ body {
     color: var(--text);
 }
 
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #0284c7, #059669);
-    display: grid;
-    place-items: center;
-    color: #ffffff;
+.brand-cartoon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.brand-title {
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
+    line-height: 1.2;
+}
+.brand-sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.stage-header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+.stage-header-info {
+    flex: 1;
+    min-width: 0;
+}
+.stage-cartoon {
+    width: 132px;
+    flex-shrink: 0;
+}
+.stage-cartoon svg {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
 .topbar-right {
@@ -544,4 +568,6 @@ details.spoiler-clue[open] {
     .app-shell { grid-template-columns: 1fr; }
     .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
     .main-content { padding: 1.25rem; }
+    .stage-header-card { flex-direction: column-reverse; align-items: flex-start; }
+    .stage-cartoon { width: 112px; }
 }
