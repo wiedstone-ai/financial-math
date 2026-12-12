@@ -322,6 +322,22 @@ details.spoiler[open] summary::before {
 .example-item:last-child {
     margin-bottom: 0;
 }
+details.spoiler-clue {
+    margin: 0.6rem 0 0.25rem;
+}
+details.spoiler-clue summary {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
+    color: #b45309;
+    background: #fef3c7;
+}
+details.spoiler-clue[open] summary {
+    background: #fde68a;
+    border-bottom-color: #fcd34d;
+}
+details.spoiler-clue[open] {
+    border-color: #fcd34d;
+}
 
 /* Lab */
 .lab-controls {

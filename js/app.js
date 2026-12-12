@@ -12,8 +12,8 @@ import {
     importSqliteFile,
     getDatabaseStats
 } from './db.js';
-import { SYLLABUS } from './syllabus.js?v=3';
-import { renderLab } from './interactive.js?v=3';
+import { SYLLABUS } from './syllabus.js?v=4';
+import { renderLab } from './interactive.js?v=4';
 
 const SESSION_KEY = 'quantlab_current_user_id';
 
@@ -334,6 +334,12 @@ function renderStage(stage) {
                 ${stage.quiz.map((q, qIdx) => `
                     <div class="quiz-question" data-qidx="${qIdx}">
                         <div style="font-weight:600;">${qIdx + 1}. ${q.question}</div>
+                        ${q.clue ? `
+                            <details class="spoiler spoiler-clue">
+                                <summary>Butuh bantuan? Klik untuk lihat Clue</summary>
+                                <div class="spoiler-body">${q.clue}</div>
+                            </details>
+                        ` : ''}
                         <div class="quiz-options">
                             ${q.options.map((opt, oIdx) => `
                                 <label class="quiz-option">
@@ -353,6 +359,7 @@ function renderStage(stage) {
 
     // Render KaTeX formulas
     renderMath(document.getElementById('lesson-body'));
+    renderMath(document.getElementById('quiz-card'));
 
     // Render Canvas Lab
     renderLab(stage.labId, document.getElementById('interactive-lab-container'));
