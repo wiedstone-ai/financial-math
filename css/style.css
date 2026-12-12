@@ -265,6 +265,64 @@ li { margin-bottom: 0.45rem; }
     border: 1px solid #bae6fd;
 }
 
+/* Clickable Spoiler */
+details.spoiler {
+    margin: 0.75rem 0 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+details.spoiler[open] {
+    border-color: #7dd3fc;
+    background: #ffffff;
+}
+details.spoiler summary {
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary-hover);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f1f5f9;
+}
+details.spoiler[open] summary {
+    background: #e0f2fe;
+    border-bottom: 1px solid #bae6fd;
+}
+details.spoiler summary::before {
+    content: "▶";
+    font-size: 0.72rem;
+    transition: transform 0.15s ease;
+    display: inline-block;
+}
+details.spoiler[open] summary::before {
+    transform: rotate(90deg);
+}
+.spoiler-body {
+    padding: 0.9rem 1.05rem;
+    font-size: 0.92rem;
+}
+.spoiler-body p:last-child,
+.spoiler-body ul:last-child {
+    margin-bottom: 0;
+}
+.example-item {
+    padding: 0.65rem 0.85rem;
+    background: #f8fafc;
+    border-left: 3px solid var(--emerald);
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+}
+.example-item:last-child {
+    margin-bottom: 0;
+}
+
 /* Lab */
 .lab-controls {
     display: grid;

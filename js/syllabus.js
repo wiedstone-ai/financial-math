@@ -20,44 +20,159 @@ export const SYLLABUS = [
             {
                 heading: '1. Intuisi Dasar: Mengapa Uang Punya Nilai Waktu?',
                 body: `
-                    <p>Bayangkan Anda ditawari <strong>Rp10 juta hari ini</strong> atau <strong>Rp10 juta tahun depan</strong>. Secara rasional, Anda akan memilih hari ini. Mengapa? Karena uang hari ini bisa langsung diinvestasikan (misalnya ke deposito atau obligasi) untuk menghasilkan bunga, sekaligus terhindar dari risiko inflasi.</p>
+                    <p>Bayangkan Anda ditawari <strong>Rp10 juta hari ini</strong> atau <strong>Rp10 juta tahun depan</strong>. Tentu lebih enak terima hari ini, bukan? Alasannya sederhana: uang yang dipegang hari ini bisa langsung dipakai bekerja (ditabung, didepositokan, atau diputar untuk usaha) sehingga jumlahnya bertambah. Selain itu, harga barang tahun depan biasanya naik karena inflasi.</p>
                     <div class="callout callout-info">
-                        <strong>Prinsip Utama:</strong> Uang memiliki kemampuan menghasilkan uang seiring waktu. Proses memindahkan nilai uang ke masa depan disebut <em>Compounding</em>, sedangkan menarik nilai uang masa depan ke hari ini disebut <em>Discounting</em>.
+                        <strong>Istilah Sederhana:</strong><br>
+                        • <strong>Compounding (Mengembangkan):</strong> Menghitung nilai uang kita di masa depan kalau dibungakan dari sekarang.<br>
+                        • <strong>Discounting (Mendiskon / Menarik ke Sekarang):</strong> Menghitung berapa nilai uang masa depan jika dinilai pakai ukuran hari ini.
                     </div>
+                    <details class="spoiler">
+                        <summary>Klik untuk melihat contoh konkret Compounding &amp; Discounting</summary>
+                        <div class="spoiler-body">
+                            <div class="example-item">
+                                <strong>Contoh Compounding (Maju ke Masa Depan):</strong><br>
+                                Anda punya uang Rp1.000.000 hari ini dan menaruhnya di deposito berbunga 6% per tahun. Setahun lagi, uang itu tumbuh menjadi Rp1.060.000. Proses menghitung dari Rp1.000.000 menjadi Rp1.060.000 itulah <em>Compounding</em>.
+                            </div>
+                            <div class="example-item">
+                                <strong>Contoh Discounting (Mundur ke Hari Ini):</strong><br>
+                                Teman Anda berjanji membayar Rp1.060.000 tepat 1 tahun lagi. Jika bunga deposito normal adalah 6% per tahun, berapa nilai janji itu kalau dinilai hari ini? Jawabannya Rp1.000.000 (karena cukup menaruh Rp1.000.000 hari ini untuk mendapat Rp1.060.000 tahun depan). Proses menarik nilai masa depan ke hari ini itulah <em>Discounting</em>.
+                            </div>
+                        </div>
+                    </details>
                 `
             },
             {
                 heading: '2. Bunga Sederhana vs Bunga Majemuk',
                 body: `
-                    <p>Pada <strong>bunga sederhana</strong>, bunga hanya dihitung dari modal awal ($P$). Pada <strong>bunga majemuk (compound interest)</strong>, bunga yang sudah didapat ikut menghasilkan bunga pada periode berikutnya.</p>
+                    <p><strong>Bunga sederhana</strong> artinya bunga hanya dihitung dari uang pokok awal saja, jadi tambahannya selalu sama tiap tahun. Sedangkan <strong>bunga majemuk (compound interest)</strong> artinya "bunga berbunga": bunga yang sudah Anda dapatkan ikut menghasilkan bunga lagi di tahun berikutnya.</p>
+                    <details class="spoiler">
+                        <summary>Klik untuk contoh konkret bedanya Bunga Sederhana vs Majemuk</summary>
+                        <div class="spoiler-body">
+                            <p>Misal Anda menabung <strong>Rp10.000.000</strong> dengan bunga <strong>10% per tahun</strong> selama 3 tahun:</p>
+                            <ul>
+                                <li><strong>Bunga Sederhana:</strong> Tiap tahun dapat tepat Rp1.000.000 (10% dari Rp10 juta). Setelah 3 tahun totalnya = Rp10 jt + Rp3 jt = <strong>Rp13.000.000</strong>.</li>
+                                <li><strong>Bunga Majemuk:</strong><br>
+                                    Tahun 1: Rp10 jt + 10% = Rp11.000.000<br>
+                                    Tahun 2: Rp11 jt + 10% (Rp1,1 jt) = Rp12.100.000<br>
+                                    Tahun 3: Rp12,1 jt + 10% (Rp1,21 jt) = <strong>Rp13.310.000</strong> (lebih besar Rp310.000!)
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
                     <div class="formula-box">
                         $$FV = PV \\times \\left(1 + \\frac{r}{n}\\right)^{n \\cdot t}$$
                     </div>
                     <ul>
-                        <li>$PV$: <em>Present Value</em> (modal awal saat ini)</li>
-                        <li>$FV$: <em>Future Value</em> (nilai di masa depan)</li>
-                        <li>$r$: Suku bunga tahunan (desimal, misal $10\\% = 0{,}10$)</li>
-                        <li>$n$: Frekuensi komponding per tahun (1 = tahunan, 12 = bulanan, 365 = harian)</li>
-                        <li>$t$: Jangka waktu dalam tahun</li>
+                        <li>$PV$: Uang awal saat ini (<em>Present Value</em>)</li>
+                        <li>$FV$: Uang akhir di masa depan (<em>Future Value</em>)</li>
+                        <li>$r$: Suku bunga per tahun dalam desimal (contoh: $10\\% = 0{,}10$)</li>
+                        <li>$n$: Berapa kali bunga dihitung dalam setahun (1 = tahunan, 12 = bulanan)</li>
+                        <li>$t$: Lama waktu dalam tahun</li>
                     </ul>
-                    <p>Jika komponding terjadi terus-menerus setiap detik ($n \\to \\infty$), kita mendapatkan <strong>Komponding Kontinu</strong> yang sangat sering dipakai di matematika keuangan modern:</p>
+
+                    <details class="spoiler">
+                        <summary>Klik untuk contoh soal Bunga Majemuk (dibolak-balik: cari FV, PV, dan r)</summary>
+                        <div class="spoiler-body">
+                            <div class="example-item">
+                                <strong>1. Mencari Uang Masa Depan ($FV$):</strong><br>
+                                Budi menabung <strong>Rp10.000.000</strong> dengan bunga majemuk <strong>8% per tahun</strong> ($n=1$) selama <strong>5 tahun</strong>. Berapa uangnya nanti?<br>
+                                $FV = 10.000.000 \\times (1 + 0{,}08)^5 = 10.000.000 \\times 1{,}4693 = \\mathbf{Rp14.693.280}$
+                            </div>
+                            <div class="example-item">
+                                <strong>2. Dibalik — Mencari Modal Awal ($PV$):</strong><br>
+                                Sari ingin punya <strong>Rp50.000.000</strong> dalam <strong>4 tahun</strong> lagi. Jika bunga bank <strong>6% per tahun</strong> ($n=1$), berapa uang yang harus Sari tabung hari ini?<br>
+                                $PV = \\frac{FV}{(1 + r)^t} = \\frac{50.000.000}{(1{,}06)^4} = \\frac{50.000.000}{1{,}2625} \\approx \\mathbf{Rp39.604.683}$
+                            </div>
+                            <div class="example-item">
+                                <strong>3. Dibalik — Mencari Suku Bunga ($r$):</strong><br>
+                                Modal <strong>Rp10.000.000</strong> berkembang menjadi <strong>Rp20.000.000</strong> (naik 2× lipat) dalam <strong>6 tahun</strong> ($n=1$). Berapa persen bunganya per tahun?<br>
+                                $20 = 10(1 + r)^6 \\Rightarrow (1 + r)^6 = 2 \\Rightarrow r = 2^{1/6} - 1 \\approx 0{,}1225 = \\mathbf{12{,}25\\% \\text{ per tahun}}$
+                            </div>
+                        </div>
+                    </details>
+
+                    <p>Jika bunga dihitung terus-menerus setiap detik tanpa henti ($n \\to \\infty$), rumusnya menjadi <strong>Komponding Kontinu</strong> menggunakan bilangan $e \\approx 2{,}71828$:</p>
                     <div class="formula-box">
-                        $$FV = PV \\cdot e^{r \\cdot t} \\quad \\text{dan} \\quad PV = FV \\cdot e^{-r \\cdot t}$$
+                        $$FV = PV \\cdot e^{r \\cdot t} \\quad \\text{dan kebalikannya} \\quad PV = FV \\cdot e^{-r \\cdot t}$$
                     </div>
+                    <details class="spoiler">
+                        <summary>Klik untuk contoh soal Komponding Kontinu (bolak-balik FV &amp; PV)</summary>
+                        <div class="spoiler-body">
+                            <div class="example-item">
+                                <strong>1. Mencari $FV$ Kontinu:</strong><br>
+                                Investasi <strong>Rp20.000.000</strong> dengan bunga kontinu <strong>10% per tahun</strong> selama <strong>3 tahun</strong>:<br>
+                                $FV = 20.000.000 \\times e^{0{,}10 \\times 3} = 20.000.000 \\times e^{0{,}3} \\approx 20.000.000 \\times 1{,}3499 = \\mathbf{Rp26.997.176}$
+                            </div>
+                            <div class="example-item">
+                                <strong>2. Dibalik — Mencari $PV$ (Diskonto Kontinu):</strong><br>
+                                Anda butuh dana <strong>Rp100.000.000</strong> tepat <strong>5 tahun</strong> lagi dengan tingkat diskonto kontinu <strong>8%</strong>. Berapa nilai sekarangnya?<br>
+                                $PV = 100.000.000 \\times e^{-0{,}08 \\times 5} = 100.000.000 \\times e^{-0{,}4} \\approx \\mathbf{Rp67.032.005}$
+                            </div>
+                        </div>
+                    </details>
                 `
             },
             {
-                heading: '3. Anuitas & Perpetuitas',
+                heading: '3. Anuitas & Perpetuitas (Uang Masuk/Keluar Rutin)',
                 body: `
-                    <p>Dalam dunia nyata (cicilan KPR, kupon obligasi, dana pensiun), kita berhadapan dengan arus kas berulang sebesar $C$ setiap periode:</p>
+                    <p>Dalam kehidupan sehari-hari, uang sering kali tidak masuk/keluar sekaligus, melainkan <strong>rutin dalam jumlah yang sama</strong> setiap bulan atau setiap tahun (seperti cicilan KPR, cicilan motor, uang pensiun bulanan, atau kupon obligasi).</p>
+                    <details class="spoiler">
+                        <summary>Klik untuk penjelasan sederhana Anuitas vs Perpetuitas</summary>
+                        <div class="spoiler-body">
+                            <ul>
+                                <li><strong>Anuitas Biasa:</strong> Bayaran rutin dengan nominal sama yang <strong>ada batas waktunya</strong>. Contoh: Anda mencicil KPR Rp4 juta per bulan selama 15 tahun (180 bulan), setelah itu lunas.</li>
+                                <li><strong>Perpetuitas:</strong> Bayaran rutin dengan nominal sama yang berlangsung <strong>selamanya tanpa batas waktu</strong>. Contoh nyata: Saham preferen yang membagikan dividen tetap setiap tahun selama perusahaan berdiri, atau dana abadi beasiswa yang bunganya dibagikan terus-menerus.</li>
+                            </ul>
+                        </div>
+                    </details>
+
                     <ul>
-                        <li><strong>Anuitas Biasa (Ordinary Annuity):</strong> Arus kas tetap $C$ selama $N$ periode.
+                        <li><strong>Rumus Anuitas Biasa:</strong> Menghubungkan total pinjaman/nilai sekarang ($PV$) dengan cicilan rutin ($C$) selama $N$ periode:
                             <div class="formula-box">$$PV_{\\text{anuitas}} = C \\times \\frac{1 - (1 + r)^{-N}}{r}$$</div>
                         </li>
-                        <li><strong>Perpetuitas:</strong> Arus kas $C$ yang dibayar selamanya ($N \\to \\infty$), seperti saham preferen atau valuasi dividen konstan.
+                    </ul>
+                    <details class="spoiler">
+                        <summary>Klik untuk contoh soal Anuitas (dibolak-balik: cari Pinjaman Maksimal &amp; cari Cicilan)</summary>
+                        <div class="spoiler-body">
+                            <div class="example-item">
+                                <strong>1. Mencari Pinjaman Maksimal ($PV$):</strong><br>
+                                Anda sanggup mencicil <strong>Rp3.000.000/bulan</strong> selama <strong>36 bulan</strong> (3 tahun). Jika bunga pinjaman <strong>1% per bulan</strong>, berapa maksimal uang yang bisa Anda pinjam hari ini?<br>
+                                $PV = 3.000.000 \\times \\frac{1 - (1{,}01)^{-36}}{0{,}01} = 3.000.000 \\times 30{,}1075 \\approx \\mathbf{Rp90.322.515}$
+                            </div>
+                            <div class="example-item">
+                                <strong>2. Dibalik — Mencari Besaran Cicilan ($C$):</strong><br>
+                                Anda meminjam <strong>Rp100.000.000</strong> untuk <strong>24 bulan</strong> dengan bunga <strong>1% per bulan</strong>. Berapa cicilan per bulannya?<br>
+                                $C = \\frac{PV \\times r}{1 - (1 + r)^{-N}} = \\frac{100.000.000 \\times 0{,}01}{1 - (1{,}01)^{-24}} = \\frac{1.000.000}{0{,}21243} \\approx \\mathbf{Rp4.707.347/\\text{bulan}}$
+                            </div>
+                        </div>
+                    </details>
+
+                    <ul>
+                        <li><strong>Rumus Perpetuitas:</strong> Arus kas $C$ yang dibayar selamanya ($N \\to \\infty$):
                             <div class="formula-box">$$PV_{\\text{perpetuitas}} = \\frac{C}{r}$$</div>
                         </li>
                     </ul>
+                    <details class="spoiler">
+                        <summary>Klik untuk contoh soal Perpetuitas (dibolak-balik: cari Harga Wajar, Imbal Hasil r, &amp; Arus Kas C)</summary>
+                        <div class="spoiler-body">
+                            <div class="example-item">
+                                <strong>1. Mencari Harga Wajar ($PV$):</strong><br>
+                                Sebuah aset memberi dividen tetap <strong>Rp2.000.000/tahun selamanya</strong>. Jika tingkat imbal hasil yang Anda harapkan adalah <strong>8% per tahun</strong>, berapa harga wajarnya?<br>
+                                $PV = \\frac{2.000.000}{0{,}08} = \\mathbf{Rp25.000.000}$
+                            </div>
+                            <div class="example-item">
+                                <strong>2. Dibalik — Mencari Imbal Hasil ($r$):</strong><br>
+                                Anda membeli properti/aset seharga <strong>Rp200.000.000</strong> yang menghasilkan sewa bersih tetap <strong>Rp12.000.000/tahun selamanya</strong>. Berapa persen imbal hasil tahunannya?<br>
+                                $r = \\frac{C}{PV} = \\frac{12.000.000}{200.000.000} = 0{,}06 = \\mathbf{6\\% \\text{ per tahun}}$
+                            </div>
+                            <div class="example-item">
+                                <strong>3. Dibalik — Mencari Dana Tahunan ($C$):</strong><br>
+                                Kampus punya dana abadi <strong>Rp500.000.000</strong> yang diinvestasikan dengan bunga tetap <strong>7% per tahun</strong>. Berapa beasiswa yang bisa dibagikan tiap tahun selamanya tanpa mengurangi pokok?<br>
+                                $C = PV \\times r = 500.000.000 \\times 0{,}07 = \\mathbf{Rp35.000.000/\\text{tahun}}$
+                            </div>
+                        </div>
+                    </details>
                 `
             }
         ],

@@ -12,8 +12,8 @@ import {
     importSqliteFile,
     getDatabaseStats
 } from './db.js';
-import { SYLLABUS } from './syllabus.js';
-import { renderLab } from './interactive.js?v=2';
+import { SYLLABUS } from './syllabus.js?v=3';
+import { renderLab } from './interactive.js?v=3';
 
 const SESSION_KEY = 'quantlab_current_user_id';
 
