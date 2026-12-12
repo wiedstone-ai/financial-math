@@ -14,7 +14,7 @@ import {
 } from './db.js?v=5';
 import { SYLLABUS } from './syllabus.js?v=5';
 import { renderLab } from './interactive.js?v=5';
-import { getHeaderCartoon, getStageCartoon } from './illustrations.js?v=5';
+import { getHeaderCartoon, getStageCartoon } from './illustrations.js?v=6';
 
 const SESSION_KEY = 'quantlab_current_user_id';
 

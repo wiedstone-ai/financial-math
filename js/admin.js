@@ -3,7 +3,7 @@ import {
     getAllUsersAdmin,
     exportSqliteFile
 } from './db.js?v=5';
-import { getHeaderCartoon } from './illustrations.js?v=5';
+import { getHeaderCartoon } from './illustrations.js?v=6';
 
 const ADMIN_PASS = 'wwwwwwww';
 const SESSION_ADMIN_KEY = 'quantlab_admin_unlocked';

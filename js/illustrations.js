@@ -1,194 +1,198 @@
 /**
- * illustrations.js — Ilustrasi Kartun Bergaya Ligne Claire (Tema Petualangan Tintin)
- * Ringan, tajam di segala resolusi, dan menyatu rapi dengan kartu silabus & header.
+ * illustrations.js — Ilustrasi Kartun Bergaya Ligne Claire (Objek, Alat, & Grafik Keuangan)
+ * Menampilkan benda ikonik, instrumen, dan grafik bergaya komik petualangan klasik tanpa karakter orang.
  */
-
-// Karakter dasar reporter berjambul (gaya ligne claire) dalam SVG
-function reporterFace(cx = 36, cy = 34, expr = 'smile') {
-    const mouth = expr === 'amazed'
-        ? `<circle cx="${cx}" cy="${cy + 7}" r="2.2" fill="#0f172a"/>`
-        : expr === 'think'
-            ? `<path d="M ${cx - 3} ${cy + 6} Q ${cx} ${cy + 5} ${cx + 3} ${cy + 7}" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>`
-            : `<path d="M ${cx - 4} ${cy + 5} Q ${cx} ${cy + 9} ${cx + 4} ${cy + 5}" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>`;
-
-    return `
-        <!-- Leher & Kerah -->
-        <rect x="${cx - 4}" y="${cy + 10}" width="8" height="6" fill="#fed7aa" stroke="#0f172a" stroke-width="1.5"/>
-        <!-- Kepala -->
-        <circle cx="${cx}" cy="${cy}" r="12" fill="#fed7aa" stroke="#0f172a" stroke-width="1.8"/>
-        <!-- Jambul Khas -->
-        <path d="M ${cx - 10} ${cy - 6} Q ${cx - 8} ${cy - 18} ${cx + 3} ${cy - 16} Q ${cx + 12} ${cy - 14} ${cx + 11} ${cy - 5} Q ${cx + 4} ${cy - 11} ${cx - 3} ${cy - 9} Z"
-              fill="#ea580c" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
-        <!-- Mata -->
-        <circle cx="${cx - 4}" cy="${cy - 1}" r="1.4" fill="#0f172a"/>
-        <circle cx="${cx + 4}" cy="${cy - 1}" r="1.4" fill="#0f172a"/>
-        <!-- Hidung kecil -->
-        <path d="M ${cx} ${cy} L ${cx + 1.5} ${cy + 3} L ${cx - 0.5} ${cy + 3.5}" fill="none" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
-        ${mouth}
-    `;
-}
-
-// Anjing putih kecil pendamping
-function snowyDog(x = 68, y = 62) {
-    return `
-        <g transform="translate(${x}, ${y})">
-            <ellipse cx="0" cy="6" rx="9" ry="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-            <circle cx="-6" cy="-1" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-            <path d="M -9 -5 L -12 -10 L -6 -6 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
-            <path d="M -3 -5 L -1 -10 L 1 -5 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
-            <circle cx="-8" cy="-1.5" r="1" fill="#0f172a"/>
-            <circle cx="-11.5" cy="0" r="1.3" fill="#0f172a"/>
-            <path d="M 8 4 Q 12 0 11 -4" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
-        </g>
-    `;
-}
 
 export function getHeaderCartoon() {
     return `
         <svg viewBox="0 0 56 56" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
             <rect x="2" y="2" width="52" height="52" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-            <!-- Sweter Biru & Kemeja Putih -->
-            <path d="M 14 52 C 14 40 42 40 42 52 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.7"/>
-            <path d="M 23 41 L 28 46 L 33 41" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
-            ${reporterFace(28, 26, 'smile')}
-            <!-- Kaca Pembesar Kecil -->
-            <circle cx="43" cy="34" r="6" fill="#bae6fd" fill-opacity="0.7" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="47" y1="38" x2="51" y2="43" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Buku / Papan Grafik -->
+            <rect x="10" y="12" width="30" height="28" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+            <polyline points="14,33 21,25 27,28 35,17" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="35" cy="17" r="2.2" fill="#059669"/>
+            <!-- Kaca Pembesar Ligne Claire -->
+            <circle cx="37" cy="34" r="9.5" fill="#bae6fd" fill-opacity="0.72" stroke="#0f172a" stroke-width="2"/>
+            <path d="M 33 30 Q 37 27 41 30" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="44" y1="41" x2="50" y2="48" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="44" y1="41" x2="50" y2="48" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
         </svg>
     `;
 }
 
 export function getStageCartoon(stageId) {
     const panels = {
-        // 1. Time Value of Money: Jam pasir & tumpukan koin tumbuh
+        // 1. Time Value of Money: Jam pasir kuningan & tangga tumpukan koin emas
         'stage-1-tvm': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-                <!-- Koin bertumbuh -->
-                <ellipse cx="82" cy="74" rx="11" ry="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4"/>
-                <ellipse cx="82" cy="68" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
-                <ellipse cx="98" cy="74" rx="11" ry="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4"/>
-                <ellipse cx="98" cy="68" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
-                <ellipse cx="98" cy="62" rx="11" ry="4" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4"/>
-                <ellipse cx="98" cy="56" rx="11" ry="4" fill="#fde68a" stroke="#0f172a" stroke-width="1.4"/>
-                <!-- Jam Pasir -->
-                <path d="M 68 20 L 82 20 L 75 31 L 82 42 L 68 42 L 75 31 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
-                <!-- Karakter Reporter -->
-                <path d="M 18 86 C 18 60 52 60 52 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(35, 42, 'smile')}
+                <!-- Jam Pasir Kuningan -->
+                <rect x="18" y="18" width="26" height="4" rx="1.5" fill="#b45309" stroke="#0f172a" stroke-width="1.4"/>
+                <rect x="18" y="68" width="26" height="4" rx="1.5" fill="#b45309" stroke="#0f172a" stroke-width="1.4"/>
+                <path d="M 21 22 L 41 22 L 31 45 L 41 68 L 21 68 L 31 45 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M 24 66 L 38 66 L 31 54 Z" fill="#f59e0b"/>
+                <line x1="31" y1="45" x2="31" y2="56" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="2 2"/>
+                <!-- Tangga Koin Bertumbuh -->
+                <ellipse cx="64" cy="70" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="64" cy="64" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="81" cy="70" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="81" cy="64" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="81" cy="58" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="81" cy="52" rx="11" ry="4" fill="#fde68a" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="70" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="64" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="58" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="52" rx="11" ry="4" fill="#fcd34d" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="46" rx="11" ry="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.4"/>
+                <ellipse cx="98" cy="40" rx="11" ry="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.4"/>
+                <!-- Panah Pertumbuhan -->
+                <path d="M 54 48 Q 76 38 96 22" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/>
+                <polygon points="98,20 90,21 95,28" fill="#059669"/>
             </svg>
         `,
-        // 2. Probabilitas: Dadu & Koin + Anjing Putih
+        // 2. Probabilitas: Sepasang dadu, koin, & kurva lonceng
         'stage-2-prob': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
-                <!-- Dadu melayang -->
-                <rect x="76" y="16" width="22" height="22" rx="4" transform="rotate(-12 87 27)" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
-                <circle cx="82" cy="23" r="1.8" fill="#e11d48"/>
-                <circle cx="92" cy="31" r="1.8" fill="#e11d48"/>
-                <circle cx="87" cy="27" r="1.8" fill="#e11d48"/>
-                <!-- Karakter -->
-                <path d="M 16 86 C 16 60 48 60 48 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(32, 42, 'amazed')}
-                ${snowyDog(86, 68)}
+                <!-- Kartu Kurva Lonceng -->
+                <rect x="54" y="16" width="52" height="40" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                <path d="M 58 48 C 68 48 72 24 80 24 C 88 24 92 48 102 48" fill="#bbf7d0" stroke="#059669" stroke-width="2"/>
+                <!-- Dadu Putih & Merah -->
+                <rect x="16" y="24" width="26" height="26" rx="5" transform="rotate(-10 29 37)" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="22" cy="31" r="2" fill="#e11d48"/>
+                <circle cx="29" cy="37" r="2" fill="#e11d48"/>
+                <circle cx="36" cy="43" r="2" fill="#e11d48"/>
+                <rect x="34" y="48" width="24" height="24" rx="5" transform="rotate(8 46 60)" fill="#e11d48" stroke="#0f172a" stroke-width="1.8"/>
+                <circle cx="40" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="52" cy="54" r="2" fill="#ffffff"/>
+                <circle cx="40" cy="66" r="2" fill="#ffffff"/>
+                <circle cx="52" cy="66" r="2" fill="#ffffff"/>
+                <!-- Koin -->
+                <circle cx="88" cy="69" r="10" fill="#fbbf24" stroke="#0f172a" stroke-width="1.6"/>
+                <text x="88" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">%</text>
             </svg>
         `,
-        // 3. Statistik & CAPM: Kaca pembesar & grafik saham
+        // 3. Statistik & CAPM: Kaca pembesar memeriksa grafik regresi & candlestick
         'stage-3-stats': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
-                <!-- Papan Grafik -->
-                <rect x="64" y="16" width="44" height="34" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                <polyline points="69,43 78,34 86,38 96,24 103,26" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Karakter dengan kaca pembesar -->
-                <path d="M 16 86 C 16 60 50 60 50 86 Z" fill="#b45309" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(33, 42, 'think')}
-                <circle cx="66" cy="52" r="10" fill="#bae6fd" fill-opacity="0.55" stroke="#0f172a" stroke-width="2"/>
-                <line x1="59" y1="59" x2="50" y2="68" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                <!-- Kertas Grafik -->
+                <rect x="16" y="15" width="88" height="58" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+                <line x1="24" y1="63" x2="96" y2="63" stroke="#94a3b8" stroke-width="1.3"/>
+                <line x1="24" y1="22" x2="24" y2="63" stroke="#94a3b8" stroke-width="1.3"/>
+                <!-- Titik Scatter & Garis Beta -->
+                <circle cx="34" cy="54" r="2.6" fill="#0284c7"/>
+                <circle cx="44" cy="47" r="2.6" fill="#0284c7"/>
+                <circle cx="52" cy="50" r="2.6" fill="#0284c7"/>
+                <circle cx="64" cy="38" r="2.6" fill="#0284c7"/>
+                <circle cx="75" cy="34" r="2.6" fill="#0284c7"/>
+                <circle cx="86" cy="27" r="2.6" fill="#0284c7"/>
+                <line x1="28" y1="58" x2="92" y2="25" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Kaca Pembesar -->
+                <circle cx="76" cy="44" r="15" fill="#bae6fd" fill-opacity="0.45" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="87" y1="55" x2="100" y2="69" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="87" y1="55" x2="100" y2="69" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
         `,
-        // 4. Portofolio: Timbangan dua keranjang (Diversifikasi)
+        // 4. Portofolio: Timbangan dua keranjang + perisai manajemen risiko
         'stage-4-portfolio': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2"/>
-                <!-- Timbangan -->
-                <line x1="86" y1="22" x2="86" y2="72" stroke="#0f172a" stroke-width="2"/>
-                <line x1="64" y1="30" x2="108" y2="26" stroke="#0f172a" stroke-width="2"/>
-                <path d="M 56 48 Q 64 56 72 48 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.4"/>
-                <path d="M 100 44 Q 108 52 116 44 Z" fill="#34d399" stroke="#0f172a" stroke-width="1.4"/>
-                <line x1="64" y1="30" x2="58" y2="48" stroke="#475569" stroke-width="1.2"/>
-                <line x1="64" y1="30" x2="70" y2="48" stroke="#475569" stroke-width="1.2"/>
-                <line x1="108" y1="26" x2="102" y2="44" stroke="#475569" stroke-width="1.2"/>
-                <line x1="108" y1="26" x2="114" y2="44" stroke="#475569" stroke-width="1.2"/>
-                <!-- Karakter -->
-                <path d="M 16 86 C 16 60 48 60 48 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(32, 42, 'smile')}
+                <!-- Alas & Tiang Timbangan -->
+                <rect x="44" y="70" width="32" height="6" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+                <line x1="60" y1="20" x2="60" y2="70" stroke="#0f172a" stroke-width="2.4"/>
+                <line x1="26" y1="28" x2="94" y2="24" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="60" cy="26" r="3.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+                <!-- Keranjang Kiri (Saham) -->
+                <line x1="26" y1="28" x2="18" y2="50" stroke="#475569" stroke-width="1.4"/>
+                <line x1="26" y1="28" x2="34" y2="50" stroke="#475569" stroke-width="1.4"/>
+                <path d="M 14 50 Q 26 62 38 50 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.6"/>
+                <circle cx="23" cy="48" r="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/>
+                <circle cx="30" cy="48" r="4" fill="#fb7185" stroke="#0f172a" stroke-width="1.2"/>
+                <!-- Keranjang Kanan (Obligasi/Emas) -->
+                <line x1="94" y1="24" x2="86" y2="46" stroke="#475569" stroke-width="1.4"/>
+                <line x1="94" y1="24" x2="102" y2="46" stroke="#475569" stroke-width="1.4"/>
+                <path d="M 82 46 Q 94 58 106 46 Z" fill="#34d399" stroke="#0f172a" stroke-width="1.6"/>
+                <rect x="89" y="39" width="10" height="7" rx="1.5" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/>
             </svg>
         `,
-        // 5. Time Series: Jejak gelombang waktu & teropong
+        // 5. Time Series: Teropong kuningan & gelombang deret waktu + kompas
         'stage-5-timeseries': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-                <!-- Gelombang Waktu -->
-                <path d="M 56 62 Q 66 40 76 58 T 96 42 T 112 30" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 3"/>
-                <circle cx="110" cy="30" r="3.5" fill="#e11d48"/>
-                <!-- Teropong -->
-                <polygon points="48,40 66,34 68,42 49,45" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
-                <!-- Karakter -->
-                <path d="M 16 86 C 16 60 48 60 48 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(32, 42, 'think')}
+                <!-- Peta Gulung -->
+                <rect x="14" y="16" width="92" height="58" rx="4" fill="#fefce8" stroke="#0f172a" stroke-width="1.6"/>
+                <!-- Gelombang Time Series -->
+                <path d="M 20 56 Q 32 32 44 50 T 68 38 T 96 28" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="20" y1="43" x2="98" y2="43" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <circle cx="96" cy="28" r="3.8" fill="#e11d48" stroke="#0f172a" stroke-width="1.2"/>
+                <!-- Teropong Klasik -->
+                <g transform="translate(36, 62) rotate(-18)">
+                    <rect x="0" y="0" width="26" height="9" rx="2" fill="#b45309" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="24" y="-1.5" width="14" height="12" rx="2" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+                </g>
             </svg>
         `,
-        // 6. Derivatif & Opsi: Tiket kontrak & cabang pohon Binomial
+        // 6. Derivatif & Opsi: Gulungan kontrak bersegel lilin & pohon Binomial
         'stage-6-derivatives': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                <!-- Kontrak Gulung -->
+                <rect x="14" y="20" width="38" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+                <line x1="20" y1="30" x2="46" y2="30" stroke="#475569" stroke-width="1.6"/>
+                <line x1="20" y1="38" x2="46" y2="38" stroke="#475569" stroke-width="1.6"/>
+                <line x1="20" y1="46" x2="38" y2="46" stroke="#475569" stroke-width="1.6"/>
+                <!-- Segel Lilin Merah -->
+                <circle cx="42" cy="58" r="7" fill="#e11d48" stroke="#0f172a" stroke-width="1.4"/>
                 <!-- Pohon Binomial -->
-                <line x1="66" y1="45" x2="88" y2="28" stroke="#0f172a" stroke-width="1.8"/>
-                <line x1="66" y1="45" x2="88" y2="62" stroke="#0f172a" stroke-width="1.8"/>
-                <circle cx="66" cy="45" r="4" fill="#0284c7" stroke="#0f172a" stroke-width="1.4"/>
-                <circle cx="88" cy="28" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.4"/>
-                <circle cx="88" cy="62" r="4.5" fill="#f43f5e" stroke="#0f172a" stroke-width="1.4"/>
-                <!-- Tiket -->
-                <rect x="96" y="34" width="16" height="22" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
-                <line x1="99" y1="41" x2="109" y2="41" stroke="#0f172a" stroke-width="1.3"/>
-                <line x1="99" y1="47" x2="107" y2="47" stroke="#0f172a" stroke-width="1.3"/>
-                <!-- Karakter -->
-                <path d="M 16 86 C 16 60 48 60 48 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(32, 42, 'smile')}
+                <line x1="64" y1="45" x2="88" y2="26" stroke="#0f172a" stroke-width="2"/>
+                <line x1="64" y1="45" x2="88" y2="64" stroke="#0f172a" stroke-width="2"/>
+                <line x1="88" y1="26" x2="104" y2="18" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="88" y1="26" x2="104" y2="34" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="88" y1="64" x2="104" y2="56" stroke="#0f172a" stroke-width="1.6"/>
+                <line x1="88" y1="64" x2="104" y2="72" stroke="#0f172a" stroke-width="1.6"/>
+                <circle cx="64" cy="45" r="4.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.4"/>
+                <circle cx="88" cy="26" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.4"/>
+                <circle cx="88" cy="64" r="4.5" fill="#f43f5e" stroke="#0f172a" stroke-width="1.4"/>
             </svg>
         `,
-        // 7. Kalkulus Stokastik & Black-Scholes: Roket kotak-kotak merah-putih ikonik!
+        // 7. Kalkulus Stokastik & Black-Scholes: Roket kotak-kotak merah-putih ikonik & jalur Brownian
         'stage-7-stochastic': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-                <!-- Roket Kotak-kotak Merah Putih -->
-                <g transform="translate(88, 44) rotate(12)">
-                    <path d="M 0 -28 Q 10 -12 8 16 L -8 16 Q -10 -12 0 -28 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+                <!-- Jalur Gerak Brown -->
+                <polyline points="14,72 24,62 31,68 42,50 52,58 64,42" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 3"/>
+                <!-- Roket Kotak-kotak Merah Putih Ikonik -->
+                <g transform="translate(82, 42) rotate(24)">
+                    <path d="M 0 -28 Q 11 -12 9 16 L -9 16 Q -11 -12 0 -28 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
                     <path d="M 0 -28 Q 5 -18 5 -10 L -5 -10 Q -5 -18 0 -28 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.3"/>
-                    <rect x="-7" y="-2" width="7" height="7" fill="#e11d48"/>
-                    <rect x="0" y="5" width="7" height="7" fill="#e11d48"/>
-                    <path d="M -8 10 L -15 22 L -6 16 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.4"/>
-                    <path d="M 8 10 L 15 22 L 6 16 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.4"/>
+                    <rect x="-8" y="-2" width="8" height="7" fill="#e11d48"/>
+                    <rect x="0" y="5" width="8" height="7" fill="#e11d48"/>
+                    <path d="M -9 10 L -16 22 L -6 16 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.4"/>
+                    <path d="M 9 10 L 16 22 L 6 16 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.4"/>
+                    <!-- Api roket -->
+                    <path d="M -4 16 L 0 27 L 4 16 Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
                 </g>
-                <!-- Karakter -->
-                <path d="M 16 86 C 16 60 48 60 48 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(32, 42, 'amazed')}
+                <!-- Simbol Sigma / Greeks -->
+                <text x="20" y="34" font-size="18" font-weight="800" fill="#be123c" font-family="Georgia, serif">Δ · Γ</text>
             </svg>
         `,
-        // 8. Monte Carlo & Quant Modern: Banyak jalur simulasi di layar radar
+        // 8. Monte Carlo & Quant Modern: Monitor radar jalur acak & kompas
         'stage-8-montecarlo': `
             <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
                 <rect x="2" y="2" width="116" height="86" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
-                <!-- Layar Simulasi -->
-                <rect x="60" y="16" width="50" height="36" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.6"/>
-                <polyline points="64,34 74,28 84,32 94,21 106,22" fill="none" stroke="#34d399" stroke-width="1.6"/>
-                <polyline points="64,34 74,36 84,31 94,35 106,29" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
-                <polyline points="64,34 74,42 84,39 94,45 106,41" fill="none" stroke="#fb7185" stroke-width="1.6"/>
-                <!-- Karakter & Anjing -->
-                <path d="M 14 86 C 14 60 46 60 46 86 Z" fill="#0284c7" stroke="#0f172a" stroke-width="1.8"/>
-                ${reporterFace(30, 42, 'smile')}
-                ${snowyDog(85, 70)}
+                <!-- Monitor Simulasi -->
+                <rect x="16" y="14" width="72" height="52" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <polyline points="22,40 36,30 50,35 66,22 82,25" fill="none" stroke="#34d399" stroke-width="1.8"/>
+                <polyline points="22,40 36,42 50,36 66,41 82,34" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+                <polyline points="22,40 36,49 50,45 66,53 82,48" fill="none" stroke="#fb7185" stroke-width="1.8"/>
+                <polyline points="22,40 36,36 50,41 66,30 82,39" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+                <rect x="42" y="66" width="20" height="6" fill="#475569" stroke="#0f172a" stroke-width="1.3"/>
+                <rect x="34" y="72" width="36" height="4" rx="2" fill="#334155"/>
+                <!-- Kompas / Target -->
+                <circle cx="98" cy="56" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                <polygon points="98,47 101,56 98,65 95,56" fill="#e11d48"/>
+                <circle cx="98" cy="56" r="2" fill="#0f172a"/>
             </svg>
         `
     };
