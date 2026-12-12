@@ -36,15 +36,15 @@ function setupCanvas(canvas) {
 }
 
 function drawAxes(ctx, pad, width, height, xLabel, yLabel) {
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(pad.left, pad.top);
     ctx.lineTo(pad.left, height - pad.bottom);
     ctx.lineTo(width - pad.right, height - pad.bottom);
     ctx.stroke();
 
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#475569';
     ctx.font = '11px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(xLabel, (pad.left + width - pad.right) / 2, height - 6);
@@ -262,7 +262,7 @@ function renderCapmLab(container) {
         const mapY = y => height - pad.bottom - ((y + 10) / 20) * plotH;
 
         // Zero lines
-        ctx.strokeStyle = '#1e293b';
+        ctx.strokeStyle = '#e2e8f0';
         ctx.beginPath();
         ctx.moveTo(mapX(-6), mapY(0)); ctx.lineTo(mapX(6), mapY(0));
         ctx.moveTo(mapX(0), mapY(-10)); ctx.lineTo(mapX(0), mapY(10));
@@ -413,7 +413,7 @@ function renderTimeSeriesLab(container) {
         const mapY = v => height - pad.bottom - ((v - minV) / (maxV - minV)) * plotH;
 
         // Mean line
-        ctx.strokeStyle = '#334155';
+        ctx.strokeStyle = '#cbd5e1';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(mapX(0), mapY(100));
@@ -494,7 +494,7 @@ function renderOptionsLab(container) {
         const mapY = p => height - pad.bottom - ((p + 40) / 80) * plotH;
 
         // Zero profit line
-        ctx.strokeStyle = '#475569';
+        ctx.strokeStyle = '#94a3b8';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(mapX(sMin), mapY(0));
@@ -579,7 +579,7 @@ function renderBlackScholesLab(container) {
         const mapY = c => height - pad.bottom - (c / 50) * plotH;
 
         // Intrinsic value
-        ctx.strokeStyle = '#475569';
+        ctx.strokeStyle = '#94a3b8';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         for (let s = 60; s <= 140; s += 2) {

@@ -50,7 +50,7 @@ async function boot() {
     try {
         await initDatabase();
         dbStatusBadge.textContent = 'SQLite Aktif (Persisten)';
-        dbStatusBadge.style.color = '#34d399';
+        dbStatusBadge.style.color = '#059669';
 
         const savedUserId = localStorage.getItem(SESSION_KEY);
         if (savedUserId) {
@@ -63,7 +63,7 @@ async function boot() {
         }
     } catch (err) {
         dbStatusBadge.textContent = 'SQLite Error';
-        dbStatusBadge.style.color = '#fb7185';
+        dbStatusBadge.style.color = '#e11d48';
         mainContent.innerHTML = `<div class="card"><div class="alert-error">${err.message}</div></div>`;
         return;
     }
