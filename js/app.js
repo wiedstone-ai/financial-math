@@ -13,7 +13,7 @@ import {
     getDatabaseStats
 } from './db.js';
 import { SYLLABUS } from './syllabus.js';
-import { renderLab } from './interactive.js';
+import { renderLab } from './interactive.js?v=2';
 
 const SESSION_KEY = 'quantlab_current_user_id';
 
